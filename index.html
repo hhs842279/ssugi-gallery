@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f3ec">
+  <meta name="description" content="AI와 함께 상상하고, 나만의 감성으로 창작한 ssugi의 디지털 작품 전시관입니다.">
+  <title>SSUGI ATELIER — AI Digital Exhibition</title>
+  <style>
+    :root {
+      --ivory: #f7f3ec;
+      --paper: #fffdf9;
+      --beige: #e8dcce;
+      --taupe: #b89a7b;
+      --brown: #6f6257;
+      --ink: #292722;
+      --muted: #81766b;
+      --line: #e4dbd0;
+      --serif: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
+      --sans: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --shadow: 0 18px 55px rgba(54, 43, 31, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; background: var(--ivory); color: var(--ink);
+      font-family: var(--sans); line-height: 1.7; word-break: keep-all;
+      overflow-x: hidden;
+    }
+    img, video { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20; background: rgba(247,243,236,.92);
+      border-bottom: 1px solid rgba(111,98,87,.15); backdrop-filter: blur(14px);
+    }
+    .nav-row { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
+    .brand span { color: var(--taupe); }
+    .nav-links { display: flex; align-items: center; gap: clamp(16px, 3vw, 34px); }
+    .nav-links a { color: var(--brown); font-size: .91rem; transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: #a27e5c; }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: transparent; border-radius: 50px; padding: 8px 14px; color: var(--brown); cursor: pointer; }
+    .hero { padding: 54px 0 92px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 6vw, 82px); align-items: center; }
+    .eyebrow { color: #9b8066; font-size: .76rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 { margin: 18px 0 20px; font-family: var(--serif); font-size: clamp(3.2rem, 7vw, 6.2rem); line-height: .98; letter-spacing: -.045em; font-weight: 500; }
+    .hero h1 em { color: #a8896a; font-weight: 400; }
+    .hero-subtitle { margin-bottom: 18px; font-size: clamp(1.05rem, 2vw, 1.25rem); font-weight: 600; color: var(--brown); }
+    .hero-copy { max-width: 470px; color: var(--muted); font-size: 1rem; line-height: 1.95; }
+    .primary-link { display: inline-flex; align-items: center; gap: 18px; margin-top: 16px; padding: 13px 21px; background: var(--ink); color: #fffdf9; border-radius: 2px; font-size: .82rem; letter-spacing: .08em; transition: transform .2s, background .2s; }
+    .primary-link:hover { transform: translateY(-2px); background: #57483b; }
+    .hero-art { position: relative; }
+    .hero-art img { width: 100%; height: auto; min-height: 0; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 22%; box-shadow: var(--shadow); }
+    .hero-note { position: absolute; right: -18px; bottom: -22px; padding: 17px 22px; background: var(--paper); box-shadow: var(--shadow); color: var(--brown); font-family: var(--serif); font-style: italic; }
+    section { padding: 86px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 34px; }
+    .section-head h2 { margin: 8px 0 0; font-family: var(--serif); font-weight: 500; font-size: clamp(2.2rem, 4.5vw, 3.7rem); line-height: 1.1; }
+    .section-intro { max-width: 420px; margin: 0; color: var(--muted); font-size: .95rem; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+    .art-card { min-width: 0; }
+    .art-image { overflow: hidden; background: #e8ded1; cursor: zoom-in; border: 0; padding: 0; width: 100%; text-align: left; }
+    .art-image img { width: 100%; aspect-ratio: 4 / 4.7; object-fit: cover; transition: transform .55s ease; }
+    .art-image:hover img { transform: scale(1.035); }
+    .art-card:nth-child(2) .art-image img, .art-card:nth-child(3) .art-image img { aspect-ratio: 4 / 3.2; }
+    .art-meta { padding: 17px 2px 0; }
+    .art-number { color: #a8896a; font-size: .72rem; letter-spacing: .15em; font-weight: 700; }
+    .art-meta h3 { margin: 5px 0 7px; font-size: 1.12rem; font-weight: 650; }
+    .art-meta p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.8; }
+    .media-section { background: #eee6dc; }
+    .media-panel { display: grid; grid-template-columns: .82fr 1.18fr; gap: clamp(28px, 5vw, 66px); align-items: center; padding: clamp(22px, 4vw, 48px); background: var(--paper); box-shadow: var(--shadow); }
+    .media-art { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+    .media-copy h3 { margin: 10px 0 12px; font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 500; }
+    .media-copy p { color: var(--muted); line-height: 1.9; }
+    audio { width: 100%; margin-top: 18px; accent-color: #8c7259; }
+    .player-note { color: #988b7e; font-size: .78rem; margin: 9px 0 0; }
+    .video-frame { background: #1d1b18; box-shadow: var(--shadow); }
+    .video-frame video { width: 100%; max-height: 680px; aspect-ratio: 16 / 9; background: #1d1b18; }
+    .video-caption { display: flex; justify-content: space-between; gap: 20px; padding-top: 20px; }
+    .video-caption h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 1.65rem; font-weight: 500; }
+    .video-caption p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .about { background: #f2ece4; }
+    .about-inner { max-width: 790px; margin: 0 auto; text-align: center; }
+    .about-mark { display: inline-grid; place-items: center; width: 76px; height: 76px; margin-bottom: 22px; border: 1px solid #cbb8a3; border-radius: 50%; color: #94795e; font-family: var(--serif); font-size: 1.5rem; }
+    .about h2 { margin: 8px 0 18px; font-family: var(--serif); font-size: clamp(2.3rem, 5vw, 3.7rem); font-weight: 500; }
+    .about p { color: var(--brown); font-size: 1rem; line-height: 2; }
+    .about-small { color: var(--muted) !important; font-size: .88rem !important; }
+    footer { padding: 28px 0; background: #292722; color: #e8ded1; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-brand { font-family: var(--serif); font-size: 1.1rem; letter-spacing: .06em; }
+    footer p { margin: 0; color: #c4b8aa; font-size: .82rem; text-align: right; }
+    .lightbox { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; padding: 28px; background: rgba(25,22,19,.92); }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: min(1100px, 94vw); max-height: 88vh; object-fit: contain; box-shadow: 0 12px 50px rgba(0,0,0,.35); }
+    .lightbox-close { position: absolute; top: 18px; right: 24px; border: 1px solid rgba(255,255,255,.5); color: white; background: transparent; border-radius: 50%; width: 44px; height: 44px; font-size: 1.4rem; cursor: pointer; }
+    :focus-visible { outline: 3px solid #b89a7b; outline-offset: 4px; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 600px); }
+      .nav-row { min-height: 66px; }
+      .menu-toggle { display: inline-block; }
+      .nav-links { display: none; position: absolute; top: 66px; left: 0; right: 0; padding: 18px 24px 22px; background: var(--ivory); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 11px 0; }
+      .hero { padding: 38px 0 66px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+      .hero-copy { max-width: 100%; }
+      .hero-art img { height: auto; min-height: 0; max-height: none; aspect-ratio: 16 / 9; }
+      .hero-note { right: 8px; bottom: -16px; padding: 12px 15px; font-size: .9rem; }
+      section { padding: 65px 0; }
+      .section-head { display: block; margin-bottom: 25px; }
+      .section-intro { margin-top: 14px; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
+      .art-image img { aspect-ratio: 4 / 4.8; }
+      .art-card:nth-child(2) .art-image img, .art-card:nth-child(3) .art-image img { aspect-ratio: 4 / 3.6; }
+      .art-meta h3 { font-size: 1rem; }
+      .art-meta p { font-size: .84rem; }
+      .media-panel { grid-template-columns: 1fr; gap: 22px; padding: 20px; }
+      .media-art { aspect-ratio: 16 / 10; }
+      .video-caption { display: block; }
+      .footer-row { flex-direction: column; align-items: flex-start; }
+      footer p { text-align: left; }
+    }
+    @media (max-width: 390px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      .art-image img, .art-card:nth-child(2) .art-image img, .art-card:nth-child(3) .art-image img { aspect-ratio: 4 / 3.5; }
+      .hero h1 { font-size: 3rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="#home" aria-label="SSUGI ATELIER 홈">SSUGI <span>ATELIER.</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">메뉴 ☰</button>
+      <nav class="nav-links" id="main-nav" aria-label="주요 메뉴">
+        <a href="#home">홈</a>
+        <a href="#image">이미지</a>
+        <a href="#music">음악</a>
+        <a href="#video">영상</a>
+        <a href="#about">제작자 소개</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">A DIGITAL CREATIVE JOURNEY</div>
+          <h1>Imagine.<br><em>Create.</em><br>Inspire.</h1>
+          <p class="hero-subtitle">AI와 함께 상상하고, 나만의 감성으로 창작하다.</p>
+          <p class="hero-copy">SSUGI ATELIER는 AI를 활용해 만든 이미지와 음악, 영상을 한곳에 모아 감상하고 기록하는 디지털 작품 전시관입니다. 배움 속에서 탄생한 창작의 순간을 함께 만나보세요.</p>
+          <a class="primary-link" href="#image">전시 작품 감상하기 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-art">
+          <img src="images/cover.jpg" alt="따뜻한 색감과 회화적 질감으로 표현한 인물 초상 작품">
+          <div class="hero-note">Created with curiosity.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="image">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">01 / IMAGE GALLERY</div><h2>Images & Imagination</h2></div>
+          <p class="section-intro">색과 형태, 풍경과 표정으로 만나는 세 가지 시각적 이야기. 이미지를 누르면 크게 감상할 수 있습니다.</p>
+        </div>
+        <div class="gallery-grid">
+          <article class="art-card">
+            <button class="art-image" type="button" data-full="images/art01.jpg" aria-label="따뜻한 시선, 나를 담은 초상 크게 보기">
+              <img src="images/art01.jpg" alt="둥근 안경을 쓴 여성을 따뜻한 갈색 계열로 표현한 초상화" loading="lazy">
+            </button>
+            <div class="art-meta"><span class="art-number">IMAGE 01</span><h3>따뜻한 시선, 나를 담은 초상</h3><p>부드러운 미소와 차분한 눈빛, 따뜻한 갈색과 회화적인 질감이 편안한 감성을 전합니다.</p></div>
+          </article>
+          <article class="art-card">
+            <button class="art-image" type="button" data-full="images/art02.jpg" aria-label="푸른 하늘 아래, 호수의 풍경 크게 보기">
+              <img src="images/art02.jpg" alt="푸른 하늘과 호수, 나무와 도시가 어우러진 인상주의풍 풍경화" loading="lazy">
+            </button>
+            <div class="art-meta"><span class="art-number">IMAGE 02</span><h3>푸른 하늘 아래, 호수의 풍경</h3><p>힘찬 붓 터치로 표현된 하늘과 호수, 초록빛 나무가 어우러진 생동감 있는 풍경입니다.</p></div>
+          </article>
+          <article class="art-card">
+            <button class="art-image" type="button" data-full="images/art03.jpg" aria-label="황금빛 들판으로 가는 길 크게 보기">
+              <img src="images/art03.jpg" alt="황금빛 들판과 나무 데크, 푸른 산과 구름이 어우러진 풍경화" loading="lazy">
+            </button>
+            <div class="art-meta"><span class="art-number">IMAGE 03</span><h3>황금빛 들판으로 가는 길</h3><p>노란 들판 사이로 이어지는 나무길과 푸른 산, 역동적인 하늘이 자연의 풍요로움을 전합니다.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="media-section" id="music">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">02 / MUSIC ROOM</div><h2>Listen & Feel</h2></div>
+          <p class="section-intro">잠시 머물러 소리에 귀 기울이는 시간. 재생 버튼을 눌러 음악을 감상해 보세요.</p>
+        </div>
+        <div class="media-panel">
+          <img class="media-art" src="images/art02.jpg" alt="푸른 호수와 하늘이 담긴 풍경 작품">
+          <div class="media-copy">
+            <div class="eyebrow">AUDIO ARTWORK</div>
+            <h3>소리로 그리는 감성</h3>
+            <p>소리와 선율이 어우러지는 음악 작품입니다. 눈으로 감상하는 이미지와는 또 다른 방식으로 감성을 느끼고, 자신만의 장면을 상상해 보세요.</p>
+            <audio controls preload="metadata">
+              <source src="music/song01.mp3" type="audio/mpeg">
+              브라우저가 오디오 재생을 지원하지 않습니다.
+            </audio>
+            <p class="player-note">재생은 직접 시작해 주세요. 재생 위치를 이동해 원하는 부분부터 들을 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="video">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">03 / VIDEO THEATER</div><h2>Moving Stories</h2></div>
+          <p class="section-intro">움직이는 화면으로 이어지는 또 하나의 창작 기록. 화면의 재생 및 전체 화면 기능을 이용해 감상할 수 있습니다.</p>
+        </div>
+        <div class="video-frame">
+          <video controls playsinline preload="metadata">
+            <source src="videos/video01.mp4" type="video/mp4">
+            브라우저가 동영상 재생을 지원하지 않습니다.
+          </video>
+        </div>
+        <div class="video-caption">
+          <div><h3>유럽의 작은 마을, 풍경 속으로</h3><p>아름다운 마을 풍경과 고즈넉한 거리를 따라가는 여행 영상입니다.</p></div>
+          <span class="eyebrow">VIDEO 01</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap about-inner">
+        <div class="about-mark" aria-hidden="true">S.</div>
+        <div class="eyebrow">ABOUT THE CREATOR</div>
+        <h2>안녕하세요, ssugi입니다.</h2>
+        <p>AI를 활용한 디지털 콘텐츠 제작에 관심을 가지고 이미지와 음악, 영상 등 다양한 표현 방식을 배우고 있습니다.<br>SSUGI ATELIER는 AI 수업에서 경험하고 만든 작품을 기록하고 나누기 위해 마련한 공간입니다.</p>
+        <p class="about-small">기술을 배우는 과정에서 만난 아이디어와 창작의 순간을 차곡차곡 모아갑니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <div class="footer-brand">SSUGI ATELIER.</div>
+      <p>2026 순천신대도서관 AI 디지털 콘텐츠 제작</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 크게 보기">
+    <button class="lightbox-close" type="button" aria-label="닫기">×</button>
+    <img src="" alt="" id="lightbox-image">
+  </div>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('.nav-links');
+    menuButton.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightbox-image');
+    const closeButton = document.querySelector('.lightbox-close');
+    let previousFocus = null;
+
+    document.querySelectorAll('.art-image').forEach(button => {
+      button.addEventListener('click', () => {
+        previousFocus = button;
+        const image = button.querySelector('img');
+        lightboxImage.src = button.dataset.full;
+        lightboxImage.alt = image.alt;
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        closeButton.focus();
+      });
+    });
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightboxImage.src = '';
+      document.body.style.overflow = '';
+      if (previousFocus) previousFocus.focus();
+    }
+    closeButton.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+    });
+  </script>
+</body>
+</html>
